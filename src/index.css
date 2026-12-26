@@ -1,0 +1,351 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-tc: "Noto Serif TC", "Cormorant Garamond", Georgia, serif;
+  --font-sans-tc: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-display-num: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+
+  /* Hand-drawn Aranyaka storybook matte watercolor palette */
+  --color-paper-cream: #f2ede2;
+  --color-paper-warm: #eee7d8;
+  --color-paper-edge: #d8ceba;
+  --color-ink-sepia: #4e3d2d;
+  --color-ink-muted: #76624e;
+  --color-moss-cloth: #556b50;
+  --color-moss-dark: #41553d;
+  --color-bark-cover: #786048;
+  --color-bark-spine: #5f4b37;
+  --color-terracotta-tab: #9f5d4b;
+  --color-teal-tab: #587f7c;
+  --color-honey-gold: #c9a662;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans-tc);
+    background-color: #e9e4d7;
+    color: #4e3d2d;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-book {
+    font-family: var(--font-serif-tc);
+  }
+}
+
+/* Soft matte cotton watercolor paper texture — flat, organic, zero glossy sheen */
+.paper-surface {
+  background-color: #f2ede2;
+  background-image:
+    radial-gradient(ellipse at 18% 12%, rgba(255, 252, 245, 0.55) 0%, transparent 56%),
+    radial-gradient(ellipse at 86% 90%, rgba(212, 198, 172, 0.34) 0%, transparent 58%),
+    radial-gradient(rgba(104, 84, 60, 0.042) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(88, 108, 82, 0.032) 0.7px, transparent 0.7px);
+  background-size: 100% 100%, 100% 100%, 15px 15px, 23px 23px;
+  background-position: 0 0, 0 0, 0 0, 7px 10px;
+}
+
+.paper-page-left {
+  background-color: #f2ede2;
+  background-image:
+    linear-gradient(to left, rgba(96, 76, 54, 0.11) 0%, rgba(96, 76, 54, 0.035) 5%, transparent 15%),
+    radial-gradient(ellipse at 26% 18%, rgba(255, 252, 244, 0.45) 0%, transparent 60%),
+    radial-gradient(ellipse at 72% 88%, rgba(210, 196, 170, 0.22) 0%, transparent 55%),
+    radial-gradient(rgba(104, 84, 60, 0.038) 0.65px, transparent 0.65px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 14px 14px;
+}
+
+.paper-page-right {
+  background-color: #f4efe4;
+  background-image:
+    linear-gradient(to right, rgba(96, 76, 54, 0.11) 0%, rgba(96, 76, 54, 0.03) 5%, transparent 15%),
+    radial-gradient(ellipse at 82% 20%, rgba(255, 252, 244, 0.48) 0%, transparent 60%),
+    radial-gradient(ellipse at 32% 88%, rgba(206, 192, 166, 0.18) 0%, transparent 55%),
+    radial-gradient(rgba(88, 108, 82, 0.03) 0.65px, transparent 0.65px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 16px 16px;
+}
+
+/* Soft matte olive-brown cloth cover rim for the open sketchbook (Aranyaka feel) */
+.storybook-cover-rim {
+  background-color: #6b5642;
+  background-image:
+    linear-gradient(180deg, rgba(246, 236, 214, 0.1) 0%, transparent 14%, transparent 86%, rgba(36, 26, 18, 0.24) 100%),
+    linear-gradient(90deg, rgba(38, 28, 20, 0.22) 0%, transparent 4%, transparent 96%, rgba(38, 28, 20, 0.22) 100%),
+    radial-gradient(rgba(44, 32, 22, 0.08) 0.75px, transparent 0.75px);
+  background-size: 100% 100%, 100% 100%, 9px 9px;
+  box-shadow:
+    0 24px 52px rgba(48, 39, 28, 0.28),
+    0 7px 18px rgba(48, 39, 28, 0.18),
+    inset 0 1px 0 rgba(250, 240, 216, 0.24),
+    inset 0 -2px 3px rgba(34, 24, 16, 0.32);
+}
+
+/* Continuous seamless open-book stacked paper block (left + right + bottom joined at corners!) */
+.page-block-outer {
+  background-color: #ddd1ba;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(246, 240, 228, 0.35) 0%,
+    rgba(196, 180, 152, 0.25) 100%
+  );
+  box-shadow:
+    0 4px 10px rgba(44, 33, 22, 0.28),
+    0 1px 0 rgba(120, 98, 74, 0.35),
+    inset 0 0 0 1px rgba(138, 118, 92, 0.35);
+}
+
+.page-block-mid-side {
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(116, 94, 70, 0.22) 0%,
+      rgba(255, 250, 240, 0.15) 38%,
+      rgba(128, 106, 80, 0.14) 100%
+    ),
+    repeating-linear-gradient(
+      to right,
+      #f2ecdf 0px,
+      #dfd4be 1px,
+      #ece4d3 2px,
+      #cfc1a7 2.8px,
+      #f3ede0 3.6px
+    );
+}
+
+.page-block-mid-side-right {
+  background-image:
+    linear-gradient(
+      to left,
+      rgba(116, 94, 70, 0.22) 0%,
+      rgba(255, 250, 240, 0.15) 38%,
+      rgba(128, 106, 80, 0.14) 100%
+    ),
+    repeating-linear-gradient(
+      to left,
+      #f2ecdf 0px,
+      #dfd4be 1px,
+      #ece4d3 2px,
+      #cfc1a7 2.8px,
+      #f3ede0 3.6px
+    );
+}
+
+.page-block-mid-bottom {
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(104, 84, 62, 0.18) 0%,
+      rgba(255, 250, 240, 0.22) 45%,
+      rgba(114, 92, 68, 0.24) 100%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      #f2ecdf 0px,
+      #dcd1ba 1px,
+      #eee7d8 2px,
+      #cabba0 3px
+    );
+}
+
+/* Closed book refined cotton page edges (seamless corners on front & back covers) */
+.book-edge-left {
+  background-color: #e8e0cf;
+  background-image:
+    linear-gradient(to right, rgba(108, 88, 66, 0.2) 0%, rgba(255, 250, 240, 0.2) 35%, rgba(118, 96, 72, 0.26) 100%),
+    repeating-linear-gradient(
+      to right,
+      #f3ede0 0px,
+      #d6c8b0 1.2px,
+      #ece4d4 2.4px,
+      #c6b598 3.2px
+    );
+  box-shadow: inset -2px 0 4px rgba(72, 56, 40, 0.2);
+}
+
+.book-edge-right {
+  background-color: #e8e0cf;
+  background-image:
+    linear-gradient(to left, rgba(108, 88, 66, 0.2) 0%, rgba(255, 250, 240, 0.2) 35%, rgba(118, 96, 72, 0.26) 100%),
+    repeating-linear-gradient(
+      to left,
+      #f3ede0 0px,
+      #d6c8b0 1.2px,
+      #ece4d4 2.4px,
+      #c6b598 3.2px
+    );
+  box-shadow: inset 2px 0 4px rgba(72, 56, 40, 0.2);
+}
+
+.book-edge-bottom {
+  background-color: #e4dac7;
+  background-image:
+    linear-gradient(to bottom, rgba(108, 88, 66, 0.22) 0%, rgba(255, 250, 240, 0.16) 40%, rgba(92, 74, 54, 0.28) 100%),
+    repeating-linear-gradient(
+      to bottom,
+      #f1ebdd 0px,
+      #d2c4ab 1.2px,
+      #eae1cf 2.4px,
+      #c1b092 3.4px
+    );
+  box-shadow: 0 3px 6px rgba(56, 44, 32, 0.2);
+}
+
+/* Pressed double-hairline sketched paper border directly on cream watercolor paper (matches reference image) */
+.sketch-pressed-frame {
+  position: relative;
+  border: 1px solid rgba(154, 134, 108, 0.34);
+  box-shadow:
+    inset 0 0 0 5px #f2ede2,
+    inset 0 0 0 6px rgba(154, 134, 108, 0.22);
+}
+
+/* Matte moss-cloth storybook action button (flat hand-printed feel, zero neon/gloss) */
+.storybook-btn-moss {
+  background-color: #546b4f;
+  border: 1.5px solid #3f533b;
+  color: #f6f1e6;
+  box-shadow:
+    0 2px 6px rgba(58, 48, 36, 0.18),
+    inset 0 0 0 1px rgba(246, 241, 230, 0.22);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.storybook-btn-moss:hover {
+  background-color: #465b41;
+}
+
+/* Matte cream paper pill/button for secondary navigation controls */
+.storybook-btn-paper {
+  background-color: rgba(244, 239, 228, 0.92);
+  border: 1px solid rgba(132, 110, 86, 0.42);
+  color: #4e3d2d;
+  box-shadow: 0 2px 8px rgba(58, 48, 36, 0.1);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.storybook-btn-paper:hover {
+  background-color: #ebe3d2;
+  border-color: rgba(110, 88, 64, 0.65);
+}
+
+/* Soft translucent paper washi tape texture */
+.washi-tape-sage {
+  background-color: rgba(134, 158, 124, 0.52);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 252, 245, 0.18) 0px,
+    rgba(255, 252, 245, 0.18) 4px,
+    transparent 4px,
+    transparent 9px
+  );
+  box-shadow: 0 1px 2px rgba(72, 58, 44, 0.12);
+}
+
+.washi-tape-gold {
+  background-color: rgba(206, 180, 118, 0.5);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 252, 242, 0.22) 0px,
+    rgba(255, 252, 242, 0.22) 3px,
+    transparent 3px,
+    transparent 8px
+  );
+  box-shadow: 0 1px 2px rgba(72, 58, 44, 0.12);
+}
+
+.washi-tape-brown {
+  background-color: rgba(164, 134, 104, 0.48);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 248, 236, 0.16) 0px,
+    rgba(255, 248, 236, 0.16) 3px,
+    transparent 3px,
+    transparent 7px
+  );
+  box-shadow: 0 1px 2px rgba(72, 58, 44, 0.12);
+}
+
+/* Page turn transitions (compositor-only transform & opacity) */
+.book-stage {
+  perspective: 1800px;
+}
+
+@keyframes flipInFromRight {
+  0% {
+    opacity: 0.45;
+    transform: rotateY(-10deg) scale(0.99) translateX(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1) translateX(0);
+  }
+}
+
+@keyframes flipInFromLeft {
+  0% {
+    opacity: 0.45;
+    transform: rotateY(10deg) scale(0.99) translateX(-14px);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1) translateX(0);
+  }
+}
+
+@keyframes floatOrbSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.36;
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.08);
+    opacity: 0.72;
+  }
+}
+
+@keyframes floatOrbDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.3;
+  }
+  33% {
+    transform: translate3d(10px, -12px, 0);
+    opacity: 0.62;
+  }
+  66% {
+    transform: translate3d(-8px, -18px, 0);
+    opacity: 0.46;
+  }
+}
+
+.animate-flip-next {
+  animation: flipInFromRight 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-flip-prev {
+  animation: flipInFromLeft 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-orb-float {
+  animation: floatOrbSlow 8s ease-in-out infinite;
+}
+
+.animate-orb-drift {
+  animation: floatOrbDrift 12s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flip-next,
+  .animate-flip-prev,
+  .animate-orb-float,
+  .animate-orb-drift {
+    animation: none !important;
+    transition: none !important;
+  }
+}

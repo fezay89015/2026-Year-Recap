@@ -1,0 +1,6 @@
+{
+  "name": "拾光林間",
+  "description": "以金色記憶球與森林魔法書為靈感打造的色鉛筆水彩風翻頁式年度回顧網站，收錄章節標題、內文、手寫便條紙與可點開閱讀詳細故事的照片集。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
