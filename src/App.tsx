@@ -1,5 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Book, ChevronLeft, ChevronRight, PencilLine, Play } from 'lucide-react';
+import {
+  Book,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  PencilLine,
+  Play,
+  Upload,
+} from 'lucide-react';
 import { AkashaIndexRail } from './components/AkashaIndexRail';
 import { AmbientForest } from './components/AmbientForest';
 import { BackCover } from './components/BackCover';
@@ -25,9 +33,11 @@ import {
   getChapterStartViewIndex,
   getTotalGalleryPages,
   loadBookState,
+  parseImportedBookState,
   PHOTOS_PER_GALLERY_PAGE,
   reorderPhotoInSpread,
   saveBookState,
+  serializeBookState,
   updateCoverMeta,
   updatePhotoInSpread,
   updateSpread,
@@ -64,6 +74,7 @@ export default function App() {
   } | null>(null);
   const [toastText, setToastText] = useState('');
   const toastTimerRef = useRef<number | null>(null);
+  const importInputRef = useRef<HTMLInputElement>(null);
 
   const showNotice = useCallback((message: string) => {
     setToastText(message);
@@ -274,6 +285,43 @@ export default function App() {
     }
   };
 
+  const handleExportBackup = () => {
+    try {
+      const json = serializeBookState(book);
+      const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${book.cover.year || '2026'}-${book.cover.title || '年度回顧'}-備份.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showNotice('已匯出整本書與照片備份');
+    } catch {
+      showNotice('匯出失敗，請再試一次');
+    }
+  };
+
+  const handleImportBackup = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const restored = parseImportedBookState(text, INITIAL_BOOK_STATE);
+      if (!restored) {
+        showNotice('備份檔格式不正確');
+        return;
+      }
+      persistBook(restored, '已匯入整本書與所有照片');
+      setGalleryPageIndex(0);
+      setViewIndex(0);
+    } catch {
+      showNotice('讀取備份檔失敗');
+    }
+  };
+
   const flipClassName =
     flipDirection === 'next'
       ? 'animate-flip-next'
@@ -309,14 +357,44 @@ export default function App() {
 
         <div className="pointer-events-auto flex items-center gap-2">
           {!isPresenting ? (
-            <button
-              type="button"
-              onClick={handleEnterSharing}
-              className="storybook-btn-moss inline-flex min-h-[36px] items-center gap-1.5 rounded-[4px] px-4 py-1.5 text-xs font-semibold tracking-wider"
-            >
-              <Play className="h-3 w-3 fill-current" aria-hidden="true" />
-              開始分享
-            </button>
+            <>
+              <input
+                ref={importInputRef}
+                type="file"
+                accept="application/json,.json"
+                onChange={handleImportBackup}
+                className="hidden"
+                aria-hidden="true"
+              />
+              <button
+                type="button"
+                onClick={() => importInputRef.current?.click()}
+                title="匯入先前下載的 JSON 備份檔"
+                aria-label="匯入備份檔"
+                className="storybook-btn-paper inline-flex min-h-[36px] items-center gap-1.5 rounded-[4px] px-3 py-1.5 text-xs font-medium"
+              >
+                <Upload className="h-3.5 w-3.5 text-[#546b4f]" aria-hidden="true" />
+                <span className="hidden sm:inline">匯入備份</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleExportBackup}
+                title="將全部章節、文字、照片與順序下載成備份檔"
+                aria-label="匯出備份檔"
+                className="storybook-btn-paper inline-flex min-h-[36px] items-center gap-1.5 rounded-[4px] px-3 py-1.5 text-xs font-medium"
+              >
+                <Download className="h-3.5 w-3.5 text-[#546b4f]" aria-hidden="true" />
+                <span className="hidden sm:inline">匯出備份</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleEnterSharing}
+                className="storybook-btn-moss inline-flex min-h-[36px] items-center gap-1.5 rounded-[4px] px-4 py-1.5 text-xs font-semibold tracking-wider"
+              >
+                <Play className="h-3 w-3 fill-current" aria-hidden="true" />
+                開始分享
+              </button>
+            </>
           ) : (
             <button
               type="button"

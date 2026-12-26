@@ -471,6 +471,30 @@ export function clearBookState(): void {
   }
 }
 
+export function serializeBookState(state: BookState): string {
+  return JSON.stringify(state);
+}
+
+export function parseImportedBookState(
+  rawJson: string,
+  fallback: BookState,
+): BookState | null {
+  try {
+    const parsed: unknown = JSON.parse(rawJson);
+    if (!validateBookStatePayload(parsed)) return null;
+    const migrated = migrateLegacyImagePaths(parsed);
+    if (!Array.isArray(migrated.quests)) {
+      return {
+        ...migrated,
+        quests: fallback.quests ?? [],
+      };
+    }
+    return migrated;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Parses lightweight chapter markdown into clean typographic blocks so long chapters
  * flow smoothly across physical sketchbook pages with zero vertical scrollbars.

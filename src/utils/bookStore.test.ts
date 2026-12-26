@@ -21,7 +21,9 @@ import {
   migrateLegacyImagePaths,
   paginateChapter,
   parseChapterBlocks,
+  parseImportedBookState,
   reorderPhotoInSpread,
+  serializeBookState,
   toggleQuestById,
   toRomanNumeral,
   updateCoverMeta,
@@ -336,6 +338,17 @@ test('reorderPhotoInSpread moves photos forward, backward, and ignores invalid i
     same.spreads[0].photos.map((p) => p.id),
     [ids[0], ids[2], ids[1]],
   );
+});
+
+test('serializeBookState and parseImportedBookState round-trip uploaded photos and reject invalid JSON', () => {
+  const state = createFixture();
+  state.spreads[0].photos[0].imageUrl = 'data:image/jpeg;base64,ABC123';
+  const json = serializeBookState(state);
+  const restored = parseImportedBookState(json, createFixture());
+  assert.ok(restored);
+  assert.equal(restored.spreads[0].photos[0].imageUrl, 'data:image/jpeg;base64,ABC123');
+  assert.equal(parseImportedBookState('not json', createFixture()), null);
+  assert.equal(parseImportedBookState('{"bad":true}', createFixture()), null);
 });
 
 test('parseChapterBlocks distinguishes h3, bold labels, bullets, and paragraphs', () => {
